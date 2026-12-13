@@ -1,3 +1,4 @@
+import hmac
 import os, base64, io, subprocess, tempfile, shutil
 from pathlib import Path
 from flask import Flask, request, jsonify, send_from_directory, send_file
@@ -6,6 +7,14 @@ from PIL import Image, ImageOps
 Image.MAX_IMAGE_PIXELS = 25_000_000
 app=Flask(__name__, static_folder='static')
 app.config['MAX_CONTENT_LENGTH']=12*1024*1024
+@app.before_request
+def require_access():
+    if request.path.startswith('/api/'):
+        token=os.getenv('STUDIO_ACCESS_TOKEN','')
+        if not token:
+            return jsonify(error='Настройте STUDIO_ACCESS_TOKEN на сервере.'),503
+        if not hmac.compare_digest(request.headers.get('Authorization','').encode(), ('Bearer '+token).encode()):
+            return jsonify(error='Требуется токен доступа.'),401
 @app.errorhandler(413)
 def too_large(error): return jsonify(error='Файл слишком большой (максимум 12 МБ).'),413
 styles = {

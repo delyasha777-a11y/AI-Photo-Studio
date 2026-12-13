@@ -1,0 +1,6 @@
+package studio.photo;
+import android.graphics.*;
+import java.util.Random;
+final class StyleArt {
+ static Bitmap make(int k){int w=240,h=150;Bitmap b=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);Canvas c=new Canvas(b);Paint p=new Paint(3);int[] a={0xff090d32,0xff15102b,0xff213a45,0xff250c10,0xff20313c,0xff382315,0xff180d20,0xfff1d9be,0xff172a54,0xff493329,0xff242424};int[] z={0xffee42cf,0xff8b73c2,0xffb8d6dc,0xfff3a43b,0xffe5b86d,0xffdca24c,0xffa98aa9,0xff729ea6,0xffefcf46,0xffb88a55,0xffd9ba70};p.setShader(new LinearGradient(0,0,w,h,a[k],z[k],Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);Random r=new Random(k+80);p.setColor(z[k]);c.drawCircle(174,39,24,p);for(int i=0;i<12;i++){int x=i*23;int y=55+r.nextInt(60);p.setColor(a[k]);if(k==0||k==5||k==8){c.drawRect(x,y,x+18,h,p);p.setColor(z[k]);for(int j=y+8;j<h;j+=13)c.drawRect(x+4,j,x+7,j+5,p);}else{Path q=new Path();q.moveTo(x-45,h);q.lineTo(x,y);q.lineTo(x+60,h);q.close();c.drawPath(q,p);}}p.setColor(a[k]);c.drawCircle(112,67,19,p);c.drawRoundRect(83,87,141,150,18,18,p);p.setColor(z[k]);p.setStrokeWidth(3);c.drawLine(112,88,112,150,p);return b;}
+}
