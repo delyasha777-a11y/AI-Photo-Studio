@@ -3,8 +3,11 @@ from pathlib import Path
 from flask import Flask, request, jsonify, send_from_directory, send_file
 from openai import OpenAI
 from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = 25_000_000
 app=Flask(__name__, static_folder='static')
 app.config['MAX_CONTENT_LENGTH']=12*1024*1024
+@app.errorhandler(413)
+def too_large(error): return jsonify(error='Файл слишком большой (максимум 12 МБ).'),413
 styles = {
     'cyberpunk': 'Cyberpunk portrait, neon cyan and magenta lighting, futuristic city, detailed techwear',
     'fantasy': 'Dark fantasy, mysterious magic, dramatic mist, medieval atmosphere and rich textures',
