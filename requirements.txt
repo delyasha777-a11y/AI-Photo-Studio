@@ -1,0 +1,5 @@
+flask
+openai
+pillow
+
+requests>=2.32,<3
