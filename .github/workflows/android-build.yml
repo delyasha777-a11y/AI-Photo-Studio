@@ -1,3 +1,4 @@
+
 name: Android APK Build
 
 on:
@@ -19,7 +20,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-            - name: Setup Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools'
@@ -37,3 +38,4 @@ jobs:
         with:
           name: AI-Photo-Studio-v0.6
           path: app/build/outputs/apk/debug/*.apk
+
